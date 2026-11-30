@@ -33,6 +33,7 @@ The issue-driven delivery loop: [capture-issues](./skills/engineering/capture-is
 - **[list-issues](./skills/engineering/list-issues/SKILL.md)**: List every open GitHub issue in the current repo, grouped by category, newest number first, with the date opened and a one-line description.
 - **[runaway-cost-audit](./skills/engineering/runaway-cost-audit/SKILL.md)**: Scan a project for runaway cloud-bill risks (self-triggering loops, abusable paid endpoints, egress-heavy assets, pricing traps, missing spend caps), explain the scenario that would trigger each, and offer GitHub issues with the fix.
 - **[council](./skills/engineering/council/SKILL.md)**: Adversarially improve anything (a concept, a design, writing, code, a plan) with a council of Orca agents on the models you name, revising until every member scores it at least 9/10.
+- **[noodle](./skills/engineering/noodle/SKILL.md)**: Take a problem, question, plan, or draft apart before solving it: map its cruxes through twelve lenses, cast an expert persona with a named canon for each, run them as parallel blind subagents under the most capable model available, reconcile their findings, and build what was asked.
 
 ### Integrations
 
