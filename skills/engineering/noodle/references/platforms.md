@@ -17,7 +17,7 @@ Also list the installed skills and custom agent types. Any that covers a part of
 
 ## The coordinator is another agent
 
-When the host is on a weaker model than the coordinator, spawn the coordinator with this skill's path, the user's ask, and the record directory. It writes the packet, the first take, the map, the briefs, and `cast.md` to that directory and reports back. The host shows the user its plan sentence and agents list, then starts the seats, since an agent spawned by the host usually cannot spawn agents of its own. After the seats report, continue the same coordinator for Collide and Build; the findings files carry everything across.
+When the host is on a weaker model than the coordinator, spawn the coordinator with this skill's path, the user's ask, and the record directory. It writes the packet, the first take, the map, the briefs, and `cast.md` to that directory and reports back. The host shows the user its plan sentence and agents list and, on their go-ahead, starts the seats, since an agent spawned by the host usually cannot spawn agents of its own. After the seats report, continue the same coordinator for Collide and Build; the findings files carry everything across.
 
 ## Claude Code
 

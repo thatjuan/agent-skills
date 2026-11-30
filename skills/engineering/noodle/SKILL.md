@@ -92,11 +92,11 @@ Write `cast.md`, in under 20 lines:
 
 Done when every fact and judgment crux is owned by exactly one seat, every seat owns at least one, and each brief passes the tests in casting.md.
 
-Show the user the plan sentence and the agents list before any seat starts, then continue without waiting.
+Show the user the plan sentence and the agents list, ask for the go-ahead, and end your turn. Start no seat until the user gives it. When they change the plan, a seat, or a model, update `cast.md` and the briefs it touches, then show the list again.
 
 ## 5. Run
 
-Start every seat in one turn so they run in parallel. Each seat receives its brief, which points it to the packet and to [references/seat-rules.md](references/seat-rules.md), writes its findings file, and replies with a three-line headline. Seats see neither each other's briefs nor each other's findings.
+With the user's go-ahead, start every seat in one turn so they run in parallel. Each seat receives its brief, which points it to the packet and to [references/seat-rules.md](references/seat-rules.md), writes its findings file, and replies with a three-line headline. Seats see neither each other's briefs nor each other's findings.
 
 A seat that fails or returns findings without evidence tags is run once more with the gap named.
 
