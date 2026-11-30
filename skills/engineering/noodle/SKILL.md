@@ -84,11 +84,15 @@ Read [references/casting.md](references/casting.md). Group the cruxes by the min
 
 Write one brief per seat. A seat with nothing but a job title returns the same answer the coordinator would have given; the brief's canon, method, and evidence rule are what make the seat better than you at its part.
 
-Write `cast.md`: the goal line, the cruxes, and one line per seat with its kind, its model, and the cruxes it owns, in under 20 lines.
+Write `cast.md`, in under 20 lines:
+
+- **Plan**: one sentence saying how this noodle will get from the ask to the deliverable.
+- **Agents**: the coordinator, then one line per seat, each with its agent (the agent type or Orca agent that runs it), its model, its kind, and the cruxes it owns.
+- **Cruxes**: the numbered list.
 
 Done when every fact and judgment crux is owned by exactly one seat, every seat owns at least one, and each brief passes the tests in casting.md.
 
-Show the user `cast.md` and continue without waiting.
+Show the user the plan sentence and the agents list before any seat starts, then continue without waiting.
 
 ## 5. Run
 
