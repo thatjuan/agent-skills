@@ -4,11 +4,13 @@
 
 ## What it does
 
-`viral-video-script` treats a feed video as five **gates** a viewer passes in order: **Stop** (the first half-second), **Stay** (the first 2 seconds), **Feel** (the middle), **Finish** (the end), and **Send** (after). A viewer lost at one gate never reaches the next, so the skill works them in that order and checks them in that order before delivery.
+`viral-video-script` treats a feed video as five **gates** a viewer passes in order: **Stop** (the first half-second), **Stay** (the first 3 seconds), **Feel** (the middle), **Finish** (the end), and **Send** (after). A viewer lost at one gate never reaches the next, so the skill checks them in that order before delivery.
 
-The workflow climbs a ladder from the product to what it means in the viewer's life, steals a proven format and finds the break only this subject can supply, writes the retell sentence before the script, drafts ten hooks and keeps three, then writes the body beat by beat: every beat new information, every join a *but* or a *therefore*, every setup paid off. The script ships with its hook alternates and a test plan.
+The workflow starts from the **message**: the one sentence a viewer who has never heard of the subject should be able to say afterward. It then writes a six-line story spine about one person, chooses a proven format that carries that story, drafts ten hooks and keeps three, and writes the body beat by beat: every beat caused by the one before, one new thing per beat said in words, every name and term placed before it is relied on, and no more on screen than a sound-off viewer can read.
 
-The five gates are Tuan Le's, from "A Masterclass on the Psychology Behind Addictive Storytelling." Each rests on research the skill carries with it: Zajonc's mere exposure effect, predictive processing, Loewenstein's information gap, Green and Brock's narrative transportation, Hasson's neural coupling, means-end chain theory, Chekhov's gun, Parker and Stone's "but / therefore", the six emotional arcs, and Berger and Milkman on what gets shared. The story inside each video uses the five-line spine from [`video-script`](../video-script/).
+Before delivery it runs a **cold read**. A fresh subagent gets only what the viewer gets (picture, spoken lines, on-screen text), tells the video back, and quotes the line that told it what each thing is. The script passes when that account contains the message. The script ships with its hook alternates, the cold-read result, and a test plan.
+
+The five gates are Tuan Le's, from "A Masterclass on the Psychology Behind Addictive Storytelling." Each rests on research the skill carries with it: Zajonc's mere exposure effect, predictive processing, Loewenstein's information gap, Green and Brock's narrative transportation, Hasson's neural coupling, means-end chain theory, Chekhov's gun, Parker and Stone's "but / therefore", the six emotional arcs, and Berger and Milkman on what gets shared. The cold read answers the curse of knowledge (Heath and Heath, *Made to Stick*): a writer who knows the brief cannot see what the script leaves out.
 
 ## When to use it
 
@@ -28,17 +30,20 @@ Not the right skill for a crew-shot commercial, brand film, or long-form YouTube
 
 **What comes back, in part**
 
-- **Ladder:** an invoicing app → follows up on late invoices → "I don't have to beg for money I already earned."
-- **Format:** the street-interview stranger question. **Break:** the first person's answer is still in progress, and she needs the whole video to count it.
-- **Retell:** "Someone asked freelancers how long their worst client took to pay, and one of them is on day 412."
+- **Message:** "Pennant is an invoicing app that sends the reminders to late-paying clients for you, so you get paid without having to ask."
+- **Story:** Dana is owed $2,400 and it is day 412. *But* asking feels like begging for her own money, so the reminder never gets sent. *So* she hands the invoice to Pennant. *Which means* he pays on day 419, and she never asked.
+- **Format:** the day-counter diary. **Break:** the count starts at 412, before the video does.
 
-> **Beat 1** — `00:00–00:02` — hook
-> **Shot:** Handheld. A foam-capped mic is already in frame, pushed toward Dana, mid-30s, turning from a laptop at a co-working window bench.
-> **Says:** *Dana* "Took? He's still taking."
-> **Text:** "Asking freelancers: how long did your worst client take to pay?" · "Dana · illustrator, freelance 9 years"
-> **New:** The question, the place, who she is, and an answer with no number in it.
+> **Beat 3** — `00:10–00:16` — so
+> **Shot:** Same screen. She drags the invoice file into an app window and lets go.
+> **Says:** *Dana* "So I gave the invoice to Pennant. It emails him until he pays."
+> **Text:** "Pennant: invoicing app"
+> **Because:** She can't send the reminder herself (beat 2), so she hands the asking to something that will.
+> **New:** An invoicing app called Pennant will do the reminding ← "It emails him until he pays." and the label.
 
-The app first appears 24 seconds in, on a phone, as the reason one freelancer gets paid in nine days. The full script is in [`references/script-format.md`](references/script-format.md).
+- **Cold read:** "She couldn't bring herself to send a reminder, so she handed the invoice to an app called Pennant, and a week later the client paid."
+
+The full script is in [`references/script-format.md`](references/script-format.md).
 
 ## Installation
 
@@ -50,18 +55,20 @@ npx skills add thatjuan/agent-skills --skill viral-video-script
 
 | File | Purpose |
 |------|---------|
-| `SKILL.md` | The five gates, the vocabulary, the eight-step workflow, the gate check, and the output skeleton |
+| `SKILL.md` | The five gates, the vocabulary, the eight-step workflow from message to cold read, the gate check, and the output skeleton |
 | `references/gates.md` | The mechanism, craft, and test for each gate, plus a table for diagnosing a posted video from its retention curve |
-| `references/formats.md` | A library of sixteen formats with where the break and the subject live in each, how to steal one, and how to choose |
-| `references/hooks.md` | The hook triad, the three triggers, gap calibration, orientation and the credential, nine scoring tests, and how hooks fail |
-| `references/script-format.md` | The beat schema, pacing by runtime, and a complete 35-second worked example |
+| `references/formats.md` | A library of sixteen formats with where the break and the subject live in each, how to steal one, and how to tell a format that fits the story from one that bends it |
+| `references/hooks.md` | The hook triad, the three triggers, what to withhold and what to say at once, orientation and the credential, nine scoring tests, and how hooks fail |
+| `references/script-format.md` | The beat schema, pacing and the read budget, the cold-read prompt, and a complete 31-second worked example |
 
 ## Tips
 
 - **Say who can be on camera.** The format depends on it more than on anything else in the brief.
 - **Give it a browser.** With one, the skill studies what is pulling views in your niche now; without one, it picks from its library and says so.
 - **Bring reference videos.** Links to videos you wish were yours get taken apart beat by beat with [`video-transcript`](../../integrations/video-transcript/) and [`video-analysis`](../../integrations/video-analysis/).
-- **Argue with the retell sentence first.** If that one sentence doesn't make you want to watch, no script will fix it.
+- **Say who the viewer is and what they already know.** The script uses their words and explains everything else.
+- **Argue with the message first.** If that one sentence isn't what you want a stranger to walk away saying, no script will fix it.
+- **Run it where subagents are available.** The cold read needs a fresh reader; without one the script is marked "cold read not run".
 - **Post the alternates.** The two spare hooks fit the same body, so testing them costs 2 seconds of footage.
 - **Bring retention data for a diagnosis.** The curve says which gate failed.
 - **Shoot real answers.** In interview and reaction formats the written lines are the floor; real people usually beat them.

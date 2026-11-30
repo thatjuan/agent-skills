@@ -5,107 +5,122 @@ description: "Write short-form video scripts built to stop the scroll, hold to t
 
 # Viral Video Script
 
-A feed video lives or dies on what its story does inside the viewer's head. Picture quality barely moves it: Tuan Le's restaurant client went from 300 views to 1.8 million with the same chef, kitchen, and food, by changing only the story. So this skill writes the story first, and spends its effort in the order a viewer spends attention.
+A feed video lives or dies on what its story does inside the viewer's head. Picture quality barely moves it: Tuan Le's restaurant client went from 300 views to 1.8 million with the same chef, kitchen, and food, by changing only the story. So this skill writes the story first, and checks it against the one thing the writer cannot judge alone: what a viewer who has never heard of the subject understands from it.
 
-Every video passes five **gates** in order. A viewer lost at one never reaches the next, so an early gate always outranks a later one.
+Every video passes five **gates** in order. A viewer lost at one never reaches the next.
 
 | Gate | When | The viewer's brain asks | The script answers with |
 |------|------|-------------------------|-------------------------|
 | **Stop** | First half-second | Do I know this kind of video? Is it about me? | A familiar format, carrying a break they can't predict |
-| **Stay** | First 2 seconds | What am I waiting for, and can I trust this? | An open gap, plus full orientation |
-| **Feel** | The middle | Why do I care? | A story about the viewer's life, in words they can picture |
-| **Finish** | To the last frame | Is this going somewhere? | New information in every beat, and every setup paid off |
-| **Send** | After | What does sharing this say about me? | One retell sentence and a high-energy emotion |
+| **Stay** | First 3 seconds | What is this about, and what am I waiting for? | The subject in plain words, and an open gap |
+| **Feel** | The middle | Why do I care? | One person's story from the viewer's life, in words they can picture |
+| **Finish** | To the last frame | Is this going somewhere? | Every beat caused by the one before, ending on the message |
+| **Send** | After | What does sharing this say about me? | A point they can repeat in one sentence, and a high-energy emotion |
 
 [Gates](references/gates.md) holds the mechanism behind each gate, its craft, and its test. Read it before the first script of a session.
 
-No script guarantees views. This one is built so that each gate is a decision someone made on purpose, and it ships with hook variants so the first two gates can be tested instead of argued about.
+No script guarantees views. This one is built so that each gate is a decision someone made on purpose, and it ships with hook variants so the opening can be tested instead of argued about.
 
 ## Vocabulary
 
 | Word | Meaning |
 |------|---------|
-| **Format** | A video shape viewers already recognize and like: a reaction, a challenge, a stranger asked one question |
-| **Format steal** | Taking a format that already pulls views and putting this subject inside it |
+| **Viewer** | The person named in the brief, meeting this subject for the first time. They know their own life and its words, and nothing about this video |
+| **Subject** | The thing or idea the viewer must understand, in words they already use: "getting a late client to pay", "a gas in your basement". On screen by second 3 |
+| **Brand** | The product or organization's name and its pitch. It enters mid-story, in use, and is said in words when it does |
+| **Message** | The one sentence the viewer should be able to say afterward. Every beat serves it and the final beat delivers it |
+| **Spine** | The story in six lines: who, wants, but, so they, which means, gap |
+| **Gap** | The question the story's "but" raises in the viewer. The video withholds how it turns out, and never what it is about |
+| **Format** | A video shape viewers already recognize and like: a reaction, a challenge, a test, a day counter |
 | **Break** | The one thing in a familiar format that the viewer cannot predict. It is where attention comes from |
-| **Gap** | The question the hook opens. It closes in the final beat and nowhere earlier |
-| **Orientation** | Where are we, who is this, what's the vibe, what do I watch for. All four, answered by second 2 |
-| **Credential** | A two-or-three-word authority the viewer accepts without checking: "Thai chef", "ER nurse, 11 years" |
-| **Ladder** | What it is → what it does → what it means. The video lives on the top rung |
-| **Beat** | One unit of new information, usually 2–5 seconds |
-| **Setup / payoff** | Anything shown or said early is a promise; the payoff keeps it |
-| **Retell sentence** | How a viewer describes the video to a friend, in one sentence |
-| **Wingman** | The stance toward the sharer: the video exists to make them look good to their friend |
+| **Beat** | One step of the story, 2–5 seconds, carrying one new thing |
+| **Track** | What the viewer actually receives: each beat's timecode, `Shot`, `Says`, and `Text`, and nothing else |
+| **Cold read** | A fresh reader given only the track, asked to tell the video back |
 
 ## Pick the path
 
 | Request | Path |
 |---------|------|
 | A script, or "make this go viral" | Full workflow |
-| Ideas or concepts | Steps 1–4 for three concepts; deliver each as format, break, retell sentence, and hook. Script the one the user picks |
-| Hooks only | Steps 1–2 lightly, then step 5 |
-| Punch up an existing script, or explain why a video underperformed | Run the gate check in step 8 against it, name the first gate that fails, and rewrite from that gate forward. With retention data, use the diagnosis table in [Gates](references/gates.md) |
+| Ideas or concepts | Steps 1–4 for three concepts; deliver each as message, spine, format, break, and hook. Script the one the user picks |
+| Hooks only | Steps 1–3 lightly, then step 5 |
+| Punch up an existing script, or explain why a video underperformed | Run the cold read in step 7 on it, then the gate check in step 8; name the first failure and rewrite from there. With retention data, use the diagnosis table in [Gates](references/gates.md) |
 | A crew-shot ad, brand film, or long-form video | Use `video-script`; borrow steps 2 and 5 from here for the opening |
 
 ## Workflow
 
 ### 1. Brief
 
-Extract: the subject or product; who the viewer is; platform and runtime; who can appear on camera and what can really be shot; the goal (reach, follows, sales); what has and hasn't worked on the account. Defaults when unstated: 9:16, 20–40 seconds, one phone, real people. Ask only when the answer changes the format, which usually means who can be on camera. Otherwise write the assumption into the deliverable and keep going.
+Extract: the subject and the brand; who the viewer is and the words they already use for this part of their life; platform and runtime; who can appear on camera and what can really be shot; the goal (reach, follows, sales); what has and hasn't worked on the account. Defaults when unstated: 9:16, 20–40 seconds, one phone, real people, a viewer who has never heard of the brand or its category. Ask only when the answer changes who can be on camera. Otherwise write the assumption into the deliverable and keep going.
 
-### 2. Ladder
+### 2. Message
 
-Climb from the product to the viewer's life by asking "why does that matter to them?" at each rung.
+Climb from the brand to the viewer's life by asking "why does that matter to them?" at each rung, then write the message from the three rungs.
 
-> A greens supplement. *What it is:* a supplement. *What it does:* better energy and mood. *What it means:* "I feel in control of my life."
+> *What it is:* an invoicing app. *What it does:* emails late-paying clients until they pay. *What it means:* "I don't have to beg for money I earned."
+>
+> **Message:** "Pennant is an invoicing app that sends the reminders to late-paying clients for you, so you get paid without having to ask."
 
-Content about the bottom rung is an ad, and the brain files it as one. The video is about the top rung: here, sleep, stress, and discipline. The product enters later as the means.
+The message names the subject by its everyday category (and the brand, when there is one), says the one thing it does or the one fact about it, and ends on what that means for the viewer. The story is about the top rung, because a video about the bottom rung is an ad. The message holds all three, because a viewer who felt the top rung and never learned the middle one has nothing to repeat or act on.
 
-Done when the top rung is a sentence the viewer would say in the first person with no product in it.
+Done when the message is one sentence of 30 words or fewer, made only of words the viewer uses, and true.
 
-### 3. Format
+### 3. Story
 
-Steal a format. A shape the viewer has seen and liked gets a stop; a shape they have never seen gets confusion and a scroll, which is why invented formats fail far more often than borrowed ones.
+Write the spine before choosing a format or writing a line.
+
+- **Who:** one named person the video follows, from the viewer's world. In a test or comparison, the person running it. Anyone else is the obstacle or the catalyst and gets one beat at most.
+- **Wants:** what they are trying to get or find out in this video, in their words.
+- **But:** what stops them, and what it costs them.
+- **So they:** what they do about it on screen, with the subject in their own hands. The brand is the tool. They are the one who acts.
+- **Which means:** the result, visibly different from the opening. It answers the "but" and proves the message.
+- **Gap:** the question the "but" raises, put to the viewer. Its answer is "which means".
+
+Then write the beat outline as one sentence per beat. Each sentence after the first opens with "But" or "So" and follows from the sentence before it.
+
+Done when the outline reads aloud as one paragraph, no two sentences can trade places, and the last sentence answers the "but" line. When it reads flat, change the spine; a flat story survives every later step intact.
+
+### 4. Format
+
+Choose the format that carries this story. A shape the viewer has seen and liked gets a stop; a shape they have never seen gets confusion and a scroll.
 
 Find what is pulling views now. When a browser or search tool is available, look at the target platform for this niche and the niches beside it, take two or three reference videos apart with `video-transcript` and `video-analysis` (first frame, hook wording, beat timings, where the break lands), and record what you found. When no such tool is available, choose from [Formats](references/formats.md) and mark the format "not checked against the current feed".
 
-Draft three candidates, each as *format + break + where the subject lives*. Then choose with the Stop test: the winner sits where "I've seen this and liked it", "something unexpected", and "this is about me" overlap.
+Draft three candidates in three different formats, each as *format + break + where the message is said*. A candidate fits when the message fills the part of the format the viewer waits through. It is bent when the story has to become a survey of several people, or the message has to be added as an extra beat.
 
-Done when a stranger could name the format from the first frame alone and could not predict the last one.
-
-### 4. Story
-
-Write these five things before any script line.
-
-1. **The gap and its answer.** The question the hook opens, and the final beat that closes it.
-2. **Five lines.** *Situation, Desire, Conflict, Change, Result,* one concrete sentence each. The character is the viewer or someone standing in for them. The subject of the video enables the Change; it is never the hero.
-3. **Arc.** Pick the shape: fall then rise, rise then fall, or fall-rise-fall. See Finish in [Gates](references/gates.md).
-4. **Retell sentence.** What the viewer tells a friend.
-5. **Share statement.** Complete "Sending this says I'm ___" for a specific sender and a specific receiver.
-
-Done when the retell sentence, read cold to someone who hasn't seen the video, makes them want to see it. When it reads flat, return to step 3. A flat concept survives every later step intact.
+Done when a stranger could name the format from the first frame, could not predict the last one, and a one-sentence retelling of the video cannot be given without the subject and the message in it.
 
 ### 5. Hooks
 
-Write ten hooks. Each is a triad that lands together: the **first frame**, the **first words spoken**, and the **on-screen text**. Spread them across the three triggers (curiosity, disbelief, "that's me") and keep the product out of all ten.
+Write ten hooks. Each is a triad that lands together: the **first frame**, the **first words spoken**, and the **on-screen text**. Spread them across the three triggers (curiosity, disbelief, "that's me"). Every hook puts the subject in front of the viewer in plain words by second 3 and pitches nothing: the brand name, the pack, and the offer wait for the middle.
 
 Score each against the tests in [Hooks](references/hooks.md). Keep the winner, plus two alternates on different triggers that fit the same body, so they can be posted as tests.
 
 ### 6. Beats
 
-Write the body one beat at a time, in the schema from [Script Format](references/script-format.md).
+Turn the outline into beats, in the schema from [Script Format](references/script-format.md).
 
-- **Every beat carries new information.** Name it in the beat's `New:` field. A beat with nothing to name gets cut.
-- **Every beat joins the last by *but* or *therefore*.** *But* adds conflict, *therefore* adds consequence. A beat that joins by *and then* is an item in a list; rewrite it or cut it.
-- **Spoken lines are picturable.** Read each with eyes closed. A line that produces no image gets rewritten with a noun the viewer can see.
-- **Log every setup.** Each prop, claim, name, and line the viewer is asked to notice goes in the ledger with the beat that pays it off.
-- **The subject enters mid-story**, once the Conflict is felt, as the thing that makes the Change possible.
+- **Every beat has a cause.** Its `Because:` field names what in the beat before produced it. A beat whose only cause is "next" or "meanwhile" is an item in a list; rewrite it or cut it.
+- **Every beat carries one new thing, in words.** Its `New:` field quotes the `Says` or `Text` that delivers it. A beat whose new thing lives only in the picture, or only in your plan, has not delivered it.
+- **Name before use.** Every person, term, number, and "it" is placed by a `Says` or `Text` line, in the viewer's words, in or before the beat that relies on it. A name on a phone or laptop held up to the lens has not been said.
+- **Explain inside the action.** A character names the thing in the clause where it does its job ("Pennant emails him until he pays"); the interviewer asks what the viewer is about to wonder; a number arrives with its yardstick ("three times the level where you have to fix it"). A definition stops the story, and these keep it moving.
+- **Keep to the read budget.** A sound-off viewer reads every spoken word as a caption, plus the text. Spoken words plus `Text` words stay at or under 3 per second of the beat.
+- **Lines are picturable.** Read each with eyes closed. A line that produces no image gets rewritten with a noun the viewer can see.
+- **The final beat is the result, and it delivers the message.** Its last line or its text says, in plain words, what the subject did. Stop within 3 seconds of it. Any question a character asks is answered on screen. A sign-off, a logo hold, or a call to follow is time the viewer spends leaving; a call to action goes in the caption or inside a line a character would really say.
 
-Cut whole beats before trimming words. The runtime is as short as the story allows.
+Cut whole beats before trimming words: remove each beat in turn, and when no later `Because:` breaks, it was dead. The runtime is as short as the story allows.
 
-### 7. End
+### 7. Cold read
 
-Close the gap in the final beat and stop there. The last frame is the payoff itself, or a callback to the first frame that shows what changed. Anything after it (a sign-off, a logo hold, a recap) is time the viewer spends leaving, and it costs completions. A call to action, when the goal needs one, goes in the caption or rides inside the payoff as a line a character would really say.
+You know the brief, so you cannot judge what the script leaves out. Hand the question to a reader who doesn't.
+
+Extract the track: each beat's timecode, `Shot`, `Says`, and `Text`, in order. Remove the title, the beat labels, `Because:`, `New:`, delivery notes, and any phrase in a `Shot` that says what something means instead of what is visible. Give the track, and only the track, to a fresh subagent with the prompt in [Script Format](references/script-format.md#cold-read), which asks it to tell the video back, to say what caused the ending, to quote the line that told it what each thing is or write "not said", to name the moment that made it want the next one, and to write the comment it would post.
+
+The read passes when the reader's account contains all three parts of the message, each traced to a line it quotes; the cause it gives for the ending is the one the spine intends; nothing the message depends on is "not said"; it names a moment that pulled it forward; and its comment does not ask what the thing is or what happened to the person next. An ending that leaves that question gets one more line a character would say ("High. A fan goes in next week.").
+
+The message stays fixed across reads, including who it applies to and when it holds. On a miss, change the earliest `Says` or `Text` that sent the reader wrong, never the message, and read again with a new subagent that has seen neither draft. After two reads, a miss on any part of the message is a story problem: mark the cold read failed and return to step 3. A miss outside the message goes under Assumptions. Record the reader's sentence and what you changed in the deliverable.
+
+With no way to start a subagent, run the track against the "name before use" rule line by line, and mark the script "cold read not run".
 
 ### 8. Gate check
 
@@ -114,46 +129,37 @@ Run the gates in order. Fix the first failure, then start the check again from S
 | Gate | Passes when |
 |------|-------------|
 | **Stop** | The first frame, as a still with no sound, reads as a format the viewer knows and shows the viewer's own world; the break cannot be guessed from it |
-| **Stay** | By second 2 the gap is open, the four orientation questions are answered, and no product has appeared. The viewer knows a little: enough to follow, too little to guess the answer |
-| **Feel** | The story is about the top rung of the ladder; every spoken line survives the eyes-closed test; the subject enters after the Conflict is felt |
-| **Finish** | Every beat names new information; every join is *but* or *therefore*; every setup in the ledger has a payoff and every payoff a setup; the gap closes in the final beat and the video ends there |
-| **Send** | The retell sentence is one sentence; the share statement names what the sender gets to be (smart, funny, first); the dominant emotion is high-energy |
-| **True** | The gap's answer is real, the credential is real, and nothing in the hook is withdrawn later. An unpaid promise is a viewer who stops trusting the account |
+| **Stay** | By second 3 the viewer can say what the video is about in their own words and what they are waiting to find out; nothing has been pitched |
+| **Feel** | The video follows one person; the brand enters after the "but" is felt, in that person's hands, and is named in words with its category |
+| **Finish** | Every `Because:` names a real cause; no two middle beats can trade places; every setup in the ledger is paid; the final beat answers the "but" |
+| **Send** | The cold read passed; the share statement names what the sender gets to be (smart, funny, first); the dominant emotion is high-energy |
+| **True** | The message is true as the video states it; the credential is real; the final beat claims only what the beats showed; nothing in the hook is withdrawn later |
 | **Shootable** | Everything in the script can be shot with the people, places, and budget in the brief |
 
 ## Output
 
-One markdown document, in this order. The beat schema and a complete worked example are in [Script Format](references/script-format.md); read it before writing beats.
+One markdown document, in this order. The beat schema and a complete worked example are in [Script Format](references/script-format.md); read it before writing beats. The example shows the schema and the checks. Its format, characters, props, and lines belong to its own brief; take none of them.
 
 ```markdown
 # "[Title]" | [Brand or creator] | [Runtime] | [Aspect ratio] | [Platforms]
 
-## Retell
-"[The one sentence a viewer tells a friend.]"
+## Message
+"[The one sentence the viewer can say afterward.]"
 
-## Share
-[Sender → receiver, what sending it says about the sender, and the dominant emotion.]
-
-## Ladder
-- **What it is:** [...]
-- **What it does:** [...]
-- **What it means:** "[First person, no product.]"
+## Story
+- **Who:** [...]
+- **Wants:** [...]
+- **But:** [...]
+- **So they:** [...]
+- **Which means:** [...]
+- **Gap:** [Question] → [Answer, and the beat that delivers it]
 
 ## Format
 - **Steal:** [The format, and the reference videos studied if any]
 - **Familiar:** [What the viewer recognizes in the first frame]
 - **Break:** [What they cannot predict]
-- **Subject:** [Where the product or topic lives in the format]
+- **Message:** [Where in the format it is said, and by whom]
 - **Checked:** [Against the live feed on (date), or "not checked against the current feed"]
-
-## Story
-- **Gap:** [Question] → [Answer, and the beat that delivers it]
-- **Situation:** [...]
-- **Desire:** [...]
-- **Conflict:** [...]
-- **Change:** [...]
-- **Result:** [...]
-- **Arc:** [Shape, and where its turns land]
 
 ## Hook
 [The chosen triad, then alternates B and C, each with its trigger.]
@@ -162,7 +168,13 @@ One markdown document, in this order. The beat schema and a complete worked exam
 [Beat 1 through the final beat, per Script Format.]
 
 ## Setups and payoffs
-[The ledger: each setup with its beat, and the beat that pays it off.]
+[The ledger: each prop, claim, or line the viewer is asked to notice, with its beat and the beat that pays it off.]
+
+## Cold read
+[The reader's one-sentence account, what it could not place, and what changed because of it. Or "not run".]
+
+## Share
+[Sender → receiver, what sending it says about the sender, and the dominant emotion.]
 
 ## Post
 - **Caption:** [...]
@@ -182,7 +194,7 @@ One markdown document, in this order. The beat schema and a complete worked exam
 
 | Reference | Use during |
 |-----------|-----------|
-| [Gates](references/gates.md) | Before the first script; steps 4 and 8; diagnosing a video from its retention data |
-| [Formats](references/formats.md) | Step 3: the format library, how to steal one, where the break and the subject live in each |
+| [Gates](references/gates.md) | Before the first script; step 8; diagnosing a video from its retention data |
+| [Formats](references/formats.md) | Step 4: the format library, how to fit one to a story, where the break and the message live in each |
 | [Hooks](references/hooks.md) | Step 5: the three triggers, the triad, orientation, the scoring tests, and how hooks fail |
-| [Script Format](references/script-format.md) | Steps 6 and 7: the beat schema, pacing, and the worked example |
+| [Script Format](references/script-format.md) | Steps 6 and 7: the beat schema, the read budget, the cold-read prompt, and the worked example |

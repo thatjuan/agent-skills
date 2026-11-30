@@ -1,12 +1,13 @@
 # Script Format
 
-The beat schema, pacing, and a complete worked example. The document skeleton is in `SKILL.md` under **Output**.
+The beat schema, the read budget, the cold-read prompt, and a complete worked example. The document skeleton is in `SKILL.md` under **Output**.
 
 ## Contents
 
 - [Beat schema](#beat-schema)
 - [Field conventions](#field-conventions)
-- [Pacing](#pacing)
+- [Pacing and the read budget](#pacing-and-the-read-budget)
+- [Cold read](#cold-read)
 - [Worked example](#worked-example)
 
 ---
@@ -16,170 +17,187 @@ The beat schema, pacing, and a complete worked example. The document skeleton is
 Each beat is an H3 with its number, timecode, and its join to the beat before it:
 
 ```markdown
-### Beat [N] — `MM:SS–MM:SS` — [hook | but | therefore]
+### Beat [N] — `MM:SS–MM:SS` — [hook | but | so]
 **Shot:** [What the camera sees: place, person, action, framing. One or two sentences.]
 **Says:** *[Speaker]* "[Line]" *(delivery)*
-**Text:** [On-screen text, exactly as it appears, with position when it matters]
-**New:** [The one thing the viewer learns in this beat]
-**Setup / Payoff:** [What this beat plants, or which earlier beat it pays off]
+**Text:** [On-screen text, exactly as it appears, with a timecode when it stays up past this beat]
+**Because:** [What in the beat before caused this one]
+**New:** [The one new thing the viewer now has] ← "[the words in Says or Text that carry it]"
 ```
 
-A field that doesn't apply gets `—`.
+A field that doesn't apply gets `—`. `Shot`, `Says`, and `Text` are the **track**: everything the viewer receives. `Because` and `New` are the writer's checks and never reach the screen.
 
 ---
 
 ## Field conventions
 
-- **Join:** Beat 1 is `hook`. Every later beat is `but` (a complication) or `therefore` (a consequence) relative to the beat before. A beat that can only be labeled *and then* is rewritten or cut.
-- **Shot:** phone-native by default: handheld, eye level, one take per beat. Write what is in frame and what moves. Name the cut only when it isn't a hard cut.
-- **Says:** verbatim, in the speaker's own register. For unscripted formats, write the line you hope for and mark it *(stand-in)*; the real answer replaces it in the edit.
-- **Text:** quoted exactly. Captions of speech are assumed throughout and aren't written here; this field is for text that adds information.
-- **New:** one clause. This field is the dead-beat detector: when it repeats an earlier beat's `New:`, one of the two goes.
-- **Setup / Payoff:** `Sets up: …` or `Pays off: beat N`. Every entry also appears in the ledger at the end of the script.
+- **Join:** Beat 1 is `hook`. Every later beat is `but` (a complication) or `so` (a consequence), and the word has to agree with `Because:`.
+- **Shot:** phone-native by default: handheld, eye level, one take per beat. Write what is in frame and what moves, and leave out what it means. Name the cut only when it isn't a hard cut. Words on a phone, laptop, or package inside the shot are set dressing: the viewer will not read them, so anything they need from those words also goes in `Says` or `Text`.
+- **Says:** verbatim, in the speaker's own register, in words the viewer uses. For unscripted formats, write the line you hope for and mark it *(stand-in)*; the real answer replaces it in the edit. Every spoken word is burned in as a caption.
+- **Text:** quoted exactly. A label of eight words or fewer that names what the picture shows: a name with its category, a number with its yardstick, a day counter, a credential. It adds to the spoken line and never repeats it or makes a second claim beside it.
+- **Because:** one clause naming the event, line, or decision in the previous beat that made this beat happen: why this person does or says this, now. A contrast ("X, but Y is true") is a fact beside a fact, with no cause in it, and so is "the next person answers" or "meanwhile". A person who enters needs a reason to be there that the viewer has already seen or heard. Beat 1 gets `—`.
+- **New:** one thing, then the quoted words that deliver it. When two things need an "and", the beat is two beats; the hook may carry two. When nothing in `Says` or `Text` can be quoted, add the words or drop the claim.
 
 ---
 
-## Pacing
+## Pacing and the read budget
 
 | Runtime | Beats | Spoken words | Use |
 |---------|-------|--------------|-----|
-| 7–15s | 3–5 | Up to 35 | One gap, one break, one payoff. POV, reaction, a single joke |
-| 20–40s | 6–10 | 50–110 | The default. Room for a full five-line story |
-| 45–90s | 10–20 | 120–250 | Storytime, test, transformation. Open a second, smaller gap near the midpoint |
+| 7–15s | Up to 5 | Up to 30 | One gap, one break, one result. POV, reaction, a single joke |
+| 20–40s | Up to 10 | 50–90 | The default. Room for a full spine |
+| 45–90s | Up to 20 | 120–220 | Storytime, test, transformation. Open a second, smaller gap near the midpoint |
 
-Speech to camera runs about 3 words per second, with pauses counted. A beat lasts 2–5 seconds; a longer one needs something changing inside it (a cut, a move, a new object in frame). Keep on-screen text inside the central 80% of the frame, clear of the platform's caption and button rails, and short enough to read twice in the time it is up.
+Speech to camera runs about 3 words per second, with pauses counted. A beat lasts 2–5 seconds; a longer one needs something changing inside it (a cut, a move, a new object in frame).
+
+**The read budget.** Most feed viewers start with the sound off, so every spoken word is read as a caption, along with every word of `Text`. In each beat, spoken words plus `Text` words total at most 3 per second of the beat. A `Text` that stays up across beats counts against each beat it spans. A question too long for the budget gets shorter; moving it from the voice to the text saves nothing.
+
+Keep on-screen text inside the central 80% of the frame, clear of the platform's caption and button rails. A viewer can hold about three numbers across a video; give each one its yardstick in the same beat ("day 412", "three times the safe level") and convert units they don't use.
+
+---
+
+## Cold read
+
+The prompt for step 7. Give a fresh subagent this and the track, and nothing else: no title, no brief, no planning sections.
+
+```text
+You are [the viewer from the brief, in one line: who they are, and that they have never heard of this subject or this brand].
+Below is everything a short video put in front of you: what was on screen, what was said (you read it as captions), and the on-screen text, with times. You know only this and your own everyday life. Answer from it alone, and guess nothing.
+
+1. In one or two sentences: what would you tell a friend happened in it, and what was it telling you?
+2. What is the thing this video is about? What is it called, and what does it do? Quote the line that told you each, or write "not said".
+3. What caused the ending? Quote the line, or name what you saw on screen, that told you.
+4. List every word, name, number, person, or object you had to guess at. For each, quote the line that says what it is, or write "not said".
+5. Which moment made you want to see the next one? If none did, say so.
+6. When it ended, what did you still want to know? Write it as the comment you would post, or write "nothing".
+
+[the track]
+```
+
+Score the answers against the message as step 7 describes. A reader who gets the point right and quotes no line for it was rescued by what it already knew; treat that as a miss.
 
 ---
 
 ## Worked example
 
-Brief: Pennant, an invoicing app for freelancers that follows up on late invoices automatically. Goal: reach among freelancers. No actors; the team can shoot in a co-working space with real customers.
+Brief: Pennant, an invoicing app for freelancers that follows up on late invoices automatically. Goal: reach among freelancers. No actors; a real customer can be filmed in a co-working space.
+
+The example shows the schema and the checks at work. Its format, its character, its props, and its lines came out of this brief's story. A different brief has a different person, a different "but", and almost always a different format.
 
 ```markdown
-# "Still Counting" | Pennant | 35s | 9:16 | TikTok, Reels, Shorts
+# "Day 419" | Pennant | 31s | 9:16 | TikTok, Reels, Shorts
 
-## Retell
-"Someone asked freelancers how long their worst client took to pay, and one of them is on day 412."
-
-## Share
-A freelancer sends it to another freelancer. Sending it says "this is us, and I can laugh about it." Dominant emotion: humor, sitting on top of anger.
-
-## Ladder
-- **What it is:** An invoicing app.
-- **What it does:** Sends invoices and follows up on late ones automatically.
-- **What it means:** "I don't have to beg for money I already earned."
-
-## Format
-- **Steal:** Stranger question, the street-interview shape of "How much do you pay for rent?"
-- **Familiar:** A mic, one question, quick answers from several people.
-- **Break:** The first person's answer is still in progress, and she needs the whole video to count it.
-- **Subject:** On a phone screen in beat 7, as the reason one answer is different from the rest.
-- **Checked:** Not checked against the current feed.
+## Message
+"Pennant is an invoicing app that sends the reminders to late-paying clients for you, so you get paid without having to ask."
 
 ## Story
-- **Gap:** How long has Dana's client taken? → 412 days and still unpaid, in beat 8.
-- **Situation:** A weekday in a co-working space, where every freelancer in the room is owed money.
-- **Desire:** They want to be paid for finished work without asking twice.
-- **Conflict:** Clients pay late, and chasing them feels like asking for a favor, so the reminder never gets sent.
-- **Change:** One of them stopped chasing; her invoices follow up on their own.
-- **Result:** She is paid in nine days. Dana, who is not, wants the name of the app.
-- **Arc:** Fall, rise, fall. The answers get worse through beat 5, "nine days" lifts in beat 6, and 412 drops in beat 8 for the laugh.
+- **Who:** Dana, a freelance illustrator.
+- **Wants:** The $2,400 a client has owed her for 412 days.
+- **But:** Asking feels like begging for her own money, so the reminder never gets sent, and the money stays out.
+- **So they:** She hands the invoice to Pennant, which emails the client for her.
+- **Which means:** He pays on day 419, and she never asked.
+- **Gap:** Will a client who ignored her for a year pay because an app asked? → Yes, a week later, in beat 5.
+
+## Format
+- **Steal:** N days of X, the day-counter diary.
+- **Familiar:** A day number on screen and a person reporting to camera.
+- **Break:** The count starts at 412, before the video does, and the thing she does is the one thing she has avoided for a year.
+- **Message:** Dana says what Pennant does when she starts using it in beat 3, and what it did in beat 6.
+- **Checked:** Not checked against the current feed.
 
 ## Hook
-- **A, chosen (disbelief):** *Frame:* a foam-capped mic already pushed toward Dana, who is turning from her laptop at a window bench. *Text:* "Asking freelancers: how long did your worst client take to pay?" *Says:* Dana: "Took? He's still taking."
-- **B (that's me):** *Frame:* tight on a laptop, a cursor deleting the words "Just circling back!" *Text:* "Every freelancer has deleted this email." *Says:* Interviewer, off-screen: "How long did your worst client take to pay?" Then into beat 1 without its text card.
-- **C (curiosity):** *Frame:* four freelancers lined up against a brick wall, mic entering frame. *Text:* "4 freelancers. One gets paid in 9 days. Guess which." *Says:* Interviewer: "Longest a client's taken to pay you?" Then into beat 1.
+- **A, chosen (disbelief):** *Frame:* Dana turning her laptop to the lens, an invoice on it stamped OVERDUE in red. *Text:* "Day 412" and "Dana · freelance illustrator". *Says:* "This client owes me twenty-four hundred dollars. It's day 412."
+- **B (that's me):** *Frame:* tight on a laptop, a cursor deleting the words "Just circling back!" *Text:* "Every freelancer has deleted this email". *Says:* Dana: "Fourth time I've written it. He's 412 days late." Then into beat 2.
+- **C (curiosity):** *Frame:* a phone face down on a co-working bench, Dana's hand flat on top of it. *Text:* "Can an app collect a 412-day-old invoice?" *Says:* Dana: "He's ignored me for a year. Let's see." Then into beat 2.
 
 ## Script
 
-### Beat 1 — `00:00–00:02` — hook
-**Shot:** Handheld. A foam-capped mic is already in frame, pushed toward Dana, mid-30s, headphones around her neck, turning from a laptop at a co-working window bench.
-**Says:** *Dana* "Took? He's still taking." *(flat, not looking for a laugh)*
-**Text:** Top: "Asking freelancers: how long did your worst client take to pay?" Lower third: "Dana · illustrator, freelance 9 years"
-**New:** The question, the place, who she is, and an answer with no number in it.
-**Setup / Payoff:** Sets up: Dana's number.
+### Beat 1 — `00:00–00:05` — hook
+**Shot:** Handheld. Dana, mid-30s, at a co-working window bench, already turning her laptop to the lens: an invoice, OVERDUE stamped across it in red.
+**Says:** *Dana* "This client owes me twenty-four hundred dollars. It's day 412." *(flat, past being angry)*
+**Text:** Top: "Day 412" Lower third: "Dana · freelance illustrator"
+**Because:** —
+**New:** A client has owed her $2,400 for over a year ← "This client owes me twenty-four hundred dollars. It's day 412."
 
-### Beat 2 — `00:02–00:05` — therefore
-**Shot:** Dana drags the laptop back, opens a calendar, and starts scrolling up through months.
-**Says:** *Interviewer* "How long?" *Dana* "Hang on. I need a calendar."
+### Beat 2 — `00:05–00:10` — but
+**Shot:** Her laptop fills the frame: an email drafts folder, four drafts, every one titled "Just circling back!" She opens the newest and holds the delete key.
+**Says:** *Dana* "I've written four reminders. Sent none. It feels like begging for my own money."
 **Text:** —
-**New:** The number is big enough that she has to count it.
-**Setup / Payoff:** Sets up: the calendar.
+**Because:** He hasn't paid (beat 1), so she has to ask, and she can't make herself.
+**New:** Why the money is still out ← "Sent none. It feels like begging for my own money."
 
-### Beat 3 — `00:05–00:09` — therefore
-**Shot:** While she counts, the mic finds Marcus at a standing desk, an editing timeline on the monitor behind him.
-**Says:** *Marcus* "Sixty days. Net thirty is more of a mood." *(stand-in)*
-**Text:** Lower third: "Marcus · video editor"
-**New:** A normal bad answer: two months.
-**Setup / Payoff:** —
+### Beat 3 — `00:10–00:16` — so
+**Shot:** Same screen. She drags the invoice file into an app window and lets go.
+**Says:** *Dana* "So I gave the invoice to Pennant. It emails him until he pays."
+**Text:** "Pennant: invoicing app"
+**Because:** She can't send the reminder herself (beat 2), so she hands the asking to something that will.
+**New:** An invoicing app called Pennant will do the reminding ← "It emails him until he pays." and the label.
 
-### Beat 4 — `00:09–00:14` — but
-**Shot:** The kitchen. Priya leans on the counter with a mug.
-**Says:** *Priya* "Five months. He paid me the week he posted his new boat." *(stand-in)*
-**Text:** Lower third: "Priya · copywriter"
-**New:** It gets worse, and the client had the money.
-**Setup / Payoff:** —
+### Beat 4 — `00:16–00:21` — but
+**Shot:** Dana to camera, laptop half shut, one eyebrow up.
+**Says:** *Dana* "He's ignored me for a year. He'll ignore an app."
+**Text:** "Day 413 · reminder 1 sent"
+**Because:** The first reminder has gone out (beat 3), and a year of silence says it changes nothing.
+**New:** She expects it to fail ← "He'll ignore an app."
 
-### Beat 5 — `00:14–00:21` — therefore
-**Shot:** Same frame, closer. Priya looks into the mug.
-**Says:** *Interviewer* "Did you chase him?" *Priya* "I wrote 'just circling back' four times. Deleted it four times. It felt like asking for a favor."
+### Beat 5 — `00:21–00:26` — but
+**Shot:** The same bench, a different sweater. Her phone lights up and buzzes beside the laptop. She reads it, then looks up at the lens.
+**Says:** *Dana* "Day 419. He paid. All of it."
+**Text:** "Day 419 · reminder 3 · paid"
+**Because:** She expected silence (beat 4), and the reminders kept going without her.
+**New:** He paid within a week ← "Day 419. He paid. All of it."
+
+### Beat 6 — `00:26–00:31` — so
+**Shot:** The drafts folder again. She selects all four "Just circling back!" drafts and deletes them. The folder is empty.
+**Says:** *Dana* "Pennant asked him three times. I never had to."
 **Text:** —
-**New:** Why nobody chases: asking for your own money feels like begging.
-**Setup / Payoff:** Sets up: "just circling back."
-
-### Beat 6 — `00:21–00:24` — but
-**Shot:** A sofa. Jo is typing and doesn't look up. Marcus and Priya are visible behind her.
-**Says:** *Jo* "Nine days." *Interviewer* "Nine months?" *Jo* "Days."
-**Text:** Lower third: "Jo · developer"
-**New:** One freelancer gets paid in nine days. Behind her, Marcus and Priya turn their heads.
-**Setup / Payoff:** Sets up: how?
-
-### Beat 7 — `00:24–00:30` — therefore
-**Shot:** Jo holds her phone up to the lens without stopping typing with the other hand. An invoice screen: "Reminder 3 sent automatically" and, under it, "Paid."
-**Says:** *Interviewer* "How?" *Jo* "I don't chase anybody. It does."
-**Text:** —
-**New:** Her invoices follow up for her. The app's name is readable on the screen.
-**Setup / Payoff:** Pays off: beat 5 ("just circling back") and beat 6 (how?).
-
-### Beat 8 — `00:30–00:35` — but
-**Shot:** Back at the window bench. Dana looks up from the calendar, then leans out of frame toward the sofa.
-**Says:** *Dana* "Four hundred and twelve days." *(a beat)* "What's it called?"
-**Text:** "Day 412"
-**New:** The number. And the one person who needed the answer just heard it.
-**Setup / Payoff:** Pays off: beat 1 (Dana's number) and beat 2 (the calendar). Cut on her question.
+**Because:** He paid (beat 5) with none of her drafts sent, so she has no use for them.
+**New:** The app did the asking for her ← "Pennant asked him three times. I never had to."
 
 ## Setups and payoffs
 | Setup | Beat | Payoff | Beat |
 |-------|------|--------|------|
-| Dana's answer has no number | 1 | "Four hundred and twelve days" | 8 |
-| The calendar | 2 | She looks up from it | 8 |
-| "Just circling back," written and deleted | 5 | "I don't chase anybody. It does." | 7 |
-| "Nine days," and how | 6 | The phone screen | 7 |
+| The invoice stamped OVERDUE, day 412 | 1 | "Day 419. He paid." | 5 |
+| Four unsent drafts | 2 | She deletes all four | 6 |
+| "He'll ignore an app" | 4 | He pays | 5 |
+
+## Cold read
+- **Reader:** a freelance designer who had never heard of Pennant, given the track only.
+- **Told back:** "She couldn't bring herself to send a reminder, so she handed the invoice to an app called Pennant, and a week later the client paid. The app chases your unpaid invoices so you don't have to feel like you're begging."
+- **Traced to:** "Pennant: invoicing app" (what it is), "It emails him until he pays" (what it does), "Pennant asked him three times. I never had to." (what caused the ending).
+- **Not said:** an app line she tapped in beat 3, and where reminders two and three were ("I only saw 'reminder 1 sent'").
+- **Changed:** cut the tap from beat 3; beat 5's text now reads "Day 419 · reminder 3 · paid".
+- **Pulled forward by:** "He'll ignore an app."
+
+## Share
+A freelancer sends it to another freelancer who is owed money. Sending it says "this is us, and I found the fix." Dominant emotion: vindication, the delight of being proved wrong.
 
 ## Post
 - **Caption:** "Send this to the freelancer who's still circling back."
-- **Cover text:** "How long did your worst client take to pay?"
+- **Cover text:** "Day 412 of an unpaid invoice"
 
 ## Shooting notes
-- Shoot it for real. Ask the question to real freelancers, customers where possible, and keep the best answers; the stand-in lines are the floor. Only Dana's and Jo's beats need arranging in advance, and both should be true of the people saying them.
-- One location, one phone, one handheld mic. The mic stays in frame: it is what names the format.
-- Burn in captions. 75 spoken words across 35 seconds leaves room for the pauses in beats 6 and 8.
-- No logo, end card, or sign-off. The app's name appears once, on Jo's phone.
+- Dana is a real Pennant customer with a real long-overdue invoice. Shoot beats 1–4 on the day she hands it over and beats 5–6 on the day it is paid.
+- One location, one phone. She speaks to the lens throughout.
+- Burn in captions for every spoken line. 63 spoken words across 31 seconds.
+- No logo or end card. The name is spoken twice and labeled once.
 
 ## Test
-Post hook A. Watch the share of viewers still there at second 3. If it trails the account's usual, re-cut the opening as hook C, which trades the deadpan line for a stated gap, and post again.
+Post hook A. Watch the share of viewers still there at second 3. If it trails the account's usual, re-cut the opening as hook B and post again.
 
 ## Assumptions
-- The app really does send automatic reminders and shows a "Paid" state.
-- A customer with a nine-day average and a freelancer with a long-overdue invoice can both be found; the numbers on screen will be theirs.
+- A customer with a case like this exists and agrees to be filmed. The day counts, the amount, and the number of reminders on screen will be hers.
+- Pennant sends reminders on a schedule and shows when one has gone out.
 ```
 
-How the example passes the gates:
+How the example passes the checks:
 
-| Gate | Evidence |
-|------|----------|
-| **Stop** | A mic and a text-card question are a street interview from frame one; a co-working space is the freelancer's own world; nothing in the frame gives away an answer that is still in progress |
-| **Stay** | "He's still taking" opens the gap by second 2. Place, person, credential, and what to watch for are all on screen. No product |
-| **Feel** | The story is about begging for your own money. Boat, mug, calendar, and a deleted email are all picturable. The app arrives in beat 7, after beat 5 makes the Conflict felt |
-| **Finish** | Eight beats, eight new facts, every join a *but* or *therefore*, four setups paid, and the cut lands on the payoff |
-| **Send** | One retell sentence; a freelancer sends it to a freelancer; humor over anger |
+| Check | Evidence |
+|-------|----------|
+| **Stop** | A day counter and a person reporting to camera are a day-count diary from frame one; an overdue invoice is the freelancer's own world; nothing in the frame says what she will do about it |
+| **Stay** | By second 3 the viewer knows this is about a client who hasn't paid, and is waiting to see whether she gets the money. Nothing is pitched |
+| **Feel** | One person, Dana. Pennant enters in beat 3, after beat 2 makes the "but" felt, in her hands, with its name spoken and its category on screen |
+| **Finish** | Six beats, six causes; no two can trade places; three setups paid; beat 6 ("I never had to") answers the "but" ("it feels like begging") |
+| **Read budget** | The heaviest beats are 1 and 4: 15 words of speech and text in 5 seconds |
+| **Send** | The cold read returned the message; a freelancer sends it to a freelancer; vindication |
+| **True** | The final line claims what beats 3 and 5 showed: the app sent the reminders and the client paid |
