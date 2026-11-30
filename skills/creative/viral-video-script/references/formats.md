@@ -1,6 +1,6 @@
 # Formats
 
-The format library, how to steal a format, and how to choose between candidates. A format is a shape viewers already know; the steal keeps the shape and puts this story inside it. The story and its message are fixed first (steps 2 and 3), and the format is chosen to carry them.
+The format library, how to steal a format, and how to choose between candidates. A format is a shape viewers already know; the steal keeps the shape and changes the subject.
 
 ## Contents
 
@@ -16,8 +16,8 @@ The format library, how to steal a format, and how to choose between candidates.
 1. **Find what is pulling views now.** Formats rise and fade, so the live feed outranks this library. Search the target platform for the niche and for the niches beside it; a format from a neighboring niche is familiar to the viewer and new to the category.
 2. **Take the reference apart.** For two or three videos, note the first frame, the exact hook wording, the on-screen text, the length, the number of beats and their timing, and where the break lands. `video-transcript` gives the words; `video-analysis` gives the frames and cut timings.
 3. **Keep the shape.** The first frame, the wording of the question or text card, the cadence, and the length are what the viewer recognizes. Change them and the familiarity is gone.
-4. **Put the story inside.** The person from the spine goes where the reference had its own, and the message goes in the part the viewer waits through.
-5. **Find the break in the story.** Ask what this person, product, or place does inside the format that the viewer could not predict.
+4. **Change the subject.** Put this product, person, or place where the reference had its own.
+5. **Find the break in the subject.** Ask what this subject can do inside the format that the viewer could not predict.
 
 A format belongs to everyone: walking up to a stranger with a question is a genre. One creator's video belongs to them. Take the shape, and write new questions, jokes, lines, and footage.
 
@@ -25,7 +25,7 @@ A format belongs to everyone: walking up to a stranger with a question is a genr
 
 ## The library
 
-Each row names what the viewer recognizes, where the break lives, what orients them in the first frame, and where the subject sits. Wherever it sits, it is named in words when it appears.
+Each row names what the viewer recognizes, where the break lives, what orients them in the first frame, and where a product or topic sits without leading.
 
 | Format | Familiar shape | The break lives in | First-frame orientation | Where the subject sits |
 |--------|----------------|--------------------|-------------------------|------------------------|
@@ -48,7 +48,7 @@ Each row names what the viewer recognizes, where the break lives, what orients t
 
 Every format answers the four orientation questions in its own way, and each has a natural gap. Before using one, name both.
 
-**Formats with several people or items** (stranger question, ranking, never/always list, guess) are lists by construction, and a list is not a story. Use one as the costume for one person's story: the person from the spine asks the question or gets asked it, wants the answer, and acts on it, while everyone else gets one beat as the obstacle or the catalyst. When the story only works as a survey, pick another format.
+**Formats with several people or items** (stranger question, ranking, never/always list, guess) are lists by construction. Use one as the costume for one person's story: that person asks the question or gets asked it, wants the answer, and acts on it, while everyone else gets one beat. Wherever the product sits, it is named in words when it appears.
 
 ---
 
@@ -60,15 +60,15 @@ From Tuan Le's client work:
 - **Buldak instant ramen.** Content about ingredients and how noodles are made had stalled. The steal was the spice challenge and the reaction, formats food viewers already loved. They know how a spice challenge goes; they cannot predict how this person will handle it. A POV variant ("POV: how much sauce I add now because I've learned my lesson") reached 30.7 million. The account passed 900 million views in 12 months.
 - **Stan, a creator platform.** To grow the CEO's personal brand, the steal took a question from viral street interviews, "How much do you pay for rent?", and aimed it at the company's office. The answer became a tour. 1.1 million views.
 
-What the three share: no pitch opens the video, the viewer recognizes the game in the first frame and can see what it is about (a chef, noodles, an office), and the unpredictable part is something only that subject could supply.
+What the three share: the product never opens the video, the viewer recognizes the game in the first frame, and the unpredictable part is something only that subject could supply.
 
 ---
 
 ## Choosing between candidates
 
-Write each candidate as *format + break + where the message is said*. First test the fit: name what the format makes the viewer wait for (the verdict, the result, the last day, the answer). The format fits when that wait ends on the message, or the message is delivered while the wait runs. It is bent when the wait ends on something else, such as one person's punchline number, and the message has to be added as a beat of its own.
+Write each candidate as *format + break + where the subject lives*. First check the fit: name what the format makes the viewer wait for (the verdict, the result, the last day, the answer). The format fits when that wait ends on the message, and it is bent when the wait ends on something else and the message has to be added as a beat of its own.
 
-Then score each fitting candidate on the three circles of the Stop gate:
+Then score each candidate on the three circles of the Stop gate:
 
 1. **I've seen this and liked it.** Would the target viewer name the format from one frame?
 2. **Something unexpected.** Is the break truly unguessable, and does it come from the subject?
