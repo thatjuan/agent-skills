@@ -13,11 +13,11 @@ Take the roster from what the platform says about itself, in this session:
 
 The **coordinator** is the most capable model on the roster, ranked by its provider's own tiering; between providers, take the newest top tier, and prefer the host's own model on a tie, since a host that coordinates loses nothing in handoffs.
 
-Also list the installed skills and custom agent types. Any that covers a part of the problem is a candidate seat.
+Also list the installed skills and custom agent types. Any that covers a dimension of the problem is a candidate seat.
 
 ## The coordinator is another agent
 
-When the host is on a weaker model than the coordinator, spawn the coordinator with this skill's path, the user's ask, and the record directory. It writes the packet, the first take, the map, the briefs, and `cast.md` to that directory and reports back. The host shows the user its plan sentence and agents list and, on their go-ahead, starts the seats, since an agent spawned by the host usually cannot spawn agents of its own. After the seats report, continue the same coordinator for Collide and Build; the findings files carry everything across.
+When the host is on a weaker model than the coordinator, spawn the coordinator with this skill's path, the user's ask, and the record directory. It writes the packet, the first take, the scratchpad, and the briefs to that directory and reports back. The host shows the user the plan sentence and the seat table from the scratchpad and, on their go-ahead, starts the seats, since an agent spawned by the host usually cannot spawn agents of its own. After the seats report, continue the same coordinator for Collide and Build; the findings files carry everything across.
 
 ## Claude Code
 
