@@ -9,7 +9,6 @@
     "./skills/engineering/council",
     "./skills/engineering/noodle",
     "./skills/integrations/cloudbeds-api",
-    "./skills/integrations/unifi-operator",
     "./skills/integrations/video-transcript",
     "./skills/integrations/video-analysis",
     "./skills/creative/big-idea",

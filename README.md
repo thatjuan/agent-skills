@@ -39,9 +39,10 @@ The issue-driven delivery loop: [capture-issues](./skills/engineering/capture-is
 API, SDK, and tool domain expertise that fires off your code context — an import, an endpoint, an auth header, or a direct question about the service. Each one packs the surface, idioms, and gotchas of a specific platform so the agent works it correctly without guessing.
 
 - **[cloudbeds-api](./skills/integrations/cloudbeds-api/SKILL.md)** — Cloudbeds hospitality API for property-management, booking, payments, accounting, and channel integrations.
-- **[unifi-operator](./skills/integrations/unifi-operator/SKILL.md)** — Operate UniFi Network and Protect through their local APIs on a UDM/Cloud Key/self-hosted console — gateways, switches, APs, firewall, cameras, and events.
 - **[video-transcript](./skills/integrations/video-transcript/SKILL.md)**: Turn a video link (YouTube, X, TikTok, Vimeo, Loom, and more) or a local file into metadata and a timestamped transcript: published captions first, speech-to-text when there are none, frames or Gemini for what is on screen.
 - **[video-analysis](./skills/integrations/video-analysis/SKILL.md)**: See what a video shows, from a link or a local file: time-stamped contact sheets to survey it, full frames, bursts, and crops at the moments that matter, scene cuts, black, frozen, and silent stretches, the screens of a recorded meeting matched to its transcript, and Gemini for whole-video questions.
+
+unifi-operator is now a project skill in [thatjuan/ha-control](https://github.com/thatjuan/ha-control) and [thatjuan/hare-ops](https://github.com/thatjuan/hare-ops).
 
 ### Creative
 
