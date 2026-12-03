@@ -7,7 +7,7 @@ Councils fail concepts three ways. **Sanding**: each member points at a risk, th
 Prepare these before **Seat the council**'s priorities. Its step 6 records the decision, bet, and commitments under the priorities, and its step 7 shows them with the spine. Ask any question alongside the model and priority questions.
 
 1. Seat at least two members. When the user named one model, seat it twice.
-2. Keep the user's pitch verbatim in `round-1/source.md`: the **baseline**, until a pivot is taken. When no concept exists, make one with `big-idea` for a campaign or `creative-director` for a brand when installed, otherwise yourself, and add it to `source.md`. Given several candidates, take the user's pick or ask for one; the rest enter as rivals in round 2.
+2. Keep the user's pitch verbatim in `round-1/source.md`: the **baseline**, until a pivot is taken. When no concept exists, get one and add it to `source.md`. An ad campaign or a brand identity comes from video-prod, where the concept skills live: run them there when this session is in video-prod, otherwise hand the job over as the global instructions' video section says and wait for its result. Write any other concept yourself. Given several candidates, take the user's pick or ask for one; the rest enter as rivals in round 2.
 3. Write the **spine** and the rest of `concept.md`, searching for the alternatives when web tools exist.
 4. Name the **decision** the concept is going into: *test* (worth the cost of finding out, the default) or *commit* (the user will build or launch on this result with no test first). A high bar alone is *test*.
 5. Write the **bet** in one line, as specific as the pitch and in its terms: who it is for, the outcome promised to them, and the core of how it delivers.
