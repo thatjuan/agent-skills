@@ -20,7 +20,7 @@ Both flows ship a generated launch cover and filled OG metadata as a build step,
 - *"Build an app where users upload a photo and get headshots back."*
 - *"Add a generate-thumbnail feature to this dashboard."*
 
-For a one-off generation with no product around it, use `fal-ai-media` instead. For visual concepts with no code, use [`creative-director`](../creative-director/).
+For a one-off generation with no product around it, use `fal-ai-media` instead. For visual concepts with no code, use [`creative-director`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/creative-director).
 
 ## How a site build goes
 
@@ -69,5 +69,5 @@ Set `FAL_KEY` in your environment ([fal.ai/dashboard/keys](https://fal.ai/dashbo
 ## Related skills
 
 - `fal-ai-media` — one-off image, video, and audio generation with no build around it
-- [`creative-director`](../creative-director/) — visual concepts and strategy, no code
-- [`logo-studio`](../logo-studio/) — the identity a site build can be art-directed against
+- [`creative-director`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/creative-director) — visual concepts and strategy, no code
+- [`logo-studio`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/logo-studio) — the identity a site build can be art-directed against

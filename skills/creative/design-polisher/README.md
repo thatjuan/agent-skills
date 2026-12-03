@@ -17,7 +17,7 @@ The product keeps its identity, layout, and features. The skill polishes; it doe
 - *"The onboarding flow works but looks flat. Refine it."*
 - *"Review our dashboard as a designer and write up what to fix."*
 
-**Not the right skill if** you want a new visual direction (→ [`creative-director`](../creative-director/)), a new screen designed from nothing, or issues from a written spec with no design review (→ [`capture-issues`](../../engineering/capture-issues/)).
+**Not the right skill if** you want a new visual direction (→ [`creative-director`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/creative-director)), a new screen designed from nothing, or issues from a written spec with no design review (→ [`capture-issues`](../../engineering/capture-issues/)).
 
 ## Example walkthrough
 
@@ -64,5 +64,5 @@ It files through `capture-issues`, so install that too. Filing needs the `gh` CL
 ## Related skills
 
 - [`capture-issues`](../../engineering/capture-issues/): files the issues
-- [`creative-director`](../creative-director/): new concepts and visual directions
+- [`creative-director`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/creative-director): new concepts and visual directions
 - [`batch-implement`](../../engineering/batch-implement/): implements the milestone

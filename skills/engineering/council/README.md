@@ -119,6 +119,6 @@ Requires the Orca app with orchestration enabled (Settings → Experimental) and
 
 ## Related skills
 
-- [`big-idea`](../../creative/big-idea/) and [`creative-director`](../../creative/creative-director/): generate the first concept for the council to improve.
+- [`big-idea`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/big-idea) and [`creative-director`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/creative-director): generate the first concept for the council to improve.
 - [`orca-implement`](../orca-implement/): Orca workers implementing a batch of GitHub issues.
 - [`clean-writing`](../../creative/clean-writing/): the prose standard to revise writing against.

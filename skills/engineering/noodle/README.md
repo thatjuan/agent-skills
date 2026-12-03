@@ -105,4 +105,4 @@ Runs on any harness that can start subagents. In Orca, seats can sit on other pr
 
 - [`council`](../council/): take the finished deliverable through a critique-and-revise loop until every critic scores it a 9.
 - [`capture-issues`](../capture-issues/): turn a noodled plan into GitHub issues.
-- [`big-idea`](../../creative/big-idea/), [`video-script`](../../creative/video-script/), [`creative-director`](../../creative/creative-director/): skills a noodle will seat or build through when the problem is creative.
+- [`big-idea`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/big-idea), [`video-script`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/video-script), [`creative-director`](https://github.com/thatjuan/video-prod/tree/main/.agents/skills/creative-director): skills a noodle will seat or build through when the problem is creative.
