@@ -1,158 +1,134 @@
 ---
 name: orca-implement
-description: Implement every issue in a batch or GitHub milestone through supervised Orca workers, one Orca worktree per issue, run in parallel waves where dependencies allow, with either one combined PR or one PR per issue.
+description: Implement a batch of issues or a GitHub milestone through supervised Orca workers in dependency waves, with one combined PR or one PR per issue.
 ---
 
 # Orca implement
 
-You are the Orca coordinator. Plan the batch into waves, give every issue its own Orca worktree and a fresh supervised Orca worker, keep each worktree's board status true to where the issue stands, and clean up every Orca session and worktree as soon as the batch no longer needs it. You own the Run, the worktrees, the board, the sessions, the commits, the pushes, and the pull requests. Workers own only the code change for their one issue.
-
-Every implementation runs in an Orca worker started with `worker-start`. The planning, repository reading, and spec writing are yours, done directly in this session.
+You coordinate the batch in this session. Read the repository, plan the work, write the specs, review the results, integrate changes and open the pull requests. Give each issue a supervised Orca worker. Workers implement, commit and push their own changes.
 
 ## Load Orca
 
-Invoke the `orchestration` skill, resolve the Orca executable it describes, and load its version-matched guide. Also load its `coordinator-loop` and `recovery-and-cleanup` references, since this skill always runs dependency waves and releases workers. That guide is the single source of truth for command syntax, the `check --wait` loop, settlement, release, and recovery; this skill adds the batch shape on top of it. Running this skill is the user's explicit request for supervision, so you take the Coordinator role. Run each Orca command's `--help` when a flag below is rejected.
+Invoke the `orchestration` skill and resolve `ORCA` as it directs. Use its version-matched guide and the `coordinator-loop` and `recovery-and-cleanup` references for commands, wake-ups and worker lifecycle. Running this skill requests supervision. Confirm `ORCA status --json` succeeds. If orchestration is disabled, tell the user to enable it under Orca Settings → Experimental and stop.
 
-`ORCA status --json` must succeed before anything else. If orchestration commands are rejected as disabled, tell the user to enable it under Orca Settings → Experimental and stop.
+Orchestration commands below omit the `ORCA orchestration` prefix unless shown in full. Pin local starts, Run and Task creation, and listings to `--environment local`. Follow the guide's placement rules for other hosts.
 
 ## Choose agents and delivery
 
-**Agents.** By default every worker runs the same agent as you: `claude` when you are Claude Code, `codex` when you are Codex, and so on. Pass `--model` only when the user names a model, and `--effort` only alongside it; otherwise the worker inherits the user's configured default for that agent. The user may name another agent, model, or effort for all issues, assign them per issue or per kind of work ("codex for the API issues, claude on opus for the UI"), or ask for a mix; honor that assignment exactly. Confirm what actually launched from the receipt's `launch.effective`.
+**Agents.** Default to your own agent (`claude` for Claude Code, `codex` for Codex) and its configured model. Honor assignments by batch, issue or kind of work, such as "codex for the API issues, claude on opus for the UI". Pass `--model` only when the user names a model and `--effort` only alongside it. Confirm the launch in the receipt's `launch.effective`.
 
-**Delivery.** Ask "How should the work be delivered?" unless the user already said:
+**Delivery.** Unless the user already chose, ask "How should the work be delivered?" and offer both options.
 
-- One feature branch for the whole batch, followed by one pull request.
+- One combined pull request on a batch branch. Parallel workers may push separate feature branches for integration.
 - One feature branch and one pull request per issue.
 
 Wait for the answer before touching the repository.
 
 ## Plan the waves
 
-1. Resolve the complete issue list. Read every issue in full: title, body, comments, acceptance criteria, and linked instructions.
-2. Read the repository's agent instructions (`AGENTS.md`, `CLAUDE.md`, contributing docs) and locate the code each issue touches. This legwork feeds both the plan and the worker specs.
-3. Decide each issue's dependencies. Issue B depends on A when B needs A's code, or when both change the same files or the same contract closely enough that parallel work would conflict. Everything else runs in parallel.
-4. Group the issues into waves: wave 1 has no dependencies, and each later wave depends only on earlier ones. Run at most four workers at once unless the user sets another limit.
-5. Show the user the wave plan, one line per issue with its agent (and model, when set) and its dependencies, then start.
+1. Read each issue in full, including comments, acceptance criteria and linked instructions. Read the repository's agent and contribution guides and locate the affected code.
+2. Order issues by dependency. Serialize changes to the same files or contracts when they would conflict. Run independent work in parallel, up to four workers at once unless the user sets another limit.
+3. Inspect project activity and plan validation. Show one line per issue with its wave, dependencies, agent, requested model and proposed worktree. Say where shared tests will run.
+4. Create one Run with `run-create --environment local --objective "<batch>"`. Keep waiting issues in the plan. Create each issue's Task when its inputs are known, using `task-create --environment local --run <run_id> --task-title "#<number> <title>" --deps <json_array_of_task_ids> --spec-file <path>`.
 
-## Set up the board
+## Plan validation across issues
 
-1. Create one Run for the batch with `run-create`, objective naming the batch or milestone.
-2. For combined delivery, create the integration worktree first: `ORCA worktree create --repo path:<repo root> --name <batch-slug> --no-parent --setup skip --json`. Its branch is the batch feature branch.
-3. Create one worktree per issue, every one of them now, before any worker starts:
+Read the project's required checks, hooks and CI triggers. Decide who runs each check and when its result is needed. Tell every worker which checks to run now and which to leave for later.
 
-   ```text
-   ORCA worktree create --repo path:<repo root> --name issue-<number>-<slug> --reference <issue URL> --comment "wave <n>: waiting" --setup run --json
-   ORCA worktree set --worktree id:<worktree_id> --workspace-status todo --json
-   ```
+- Default to running expensive builds, suites and UI checks once on the final combined tip. For example, when three issues change one flow, exercise it after all three land. If another wave depends on a changed contract, run its focused checks before starting that wave.
+- Test earlier when the repository requires it, a risky change needs isolation, a bug needs reproduction or a failure would be hard to trace later. Workers still add or update relevant tests alongside the code.
+- For separate PRs, cover each independently mergeable tip. A pass on a stacked branch alone cannot prove its base passes independently.
 
-   Pass `--parent-worktree id:<parent_id>` to group it under its parent in Orca: the integration worktree in combined delivery, or the worktree of the issue it depends on in per-issue delivery. Pass `--no-parent` otherwise. Record each worktree's full `id`, path, and branch from the receipt.
-4. Create one Task per issue with `task-create`, `--task-title "#<number> <title>"`, `--deps` naming the Tasks it depends on, and the spec from **Worker spec**.
+For both delivery modes, reuse worker and CI results that cover the same revision and scope. Track the command, revision and outcome for each check. Run deferred checks yourself or assign one worker. After a fix, repeat affected checks and any required gates. Never count a deferred check as passed.
 
-## Keep the board true
+## Choose a worktree before each start
 
-Each issue worktree moves through the board with `ORCA worktree set --worktree id:<worktree_id> --workspace-status <status>`, and its `--comment` carries the one-line state a human glancing at the board needs (wave, PR, blocker):
+Check `ORCA worktree ps --json` and `ORCA worktree list --json` on the relevant host. Recheck the placement before dispatch, including retries and follow-ups. Inspect the candidate's open agents and terminals, linked issue or PR, upstream, HEAD and `git status --short --branch`. Account for other Runs and user activity. A missing row on a partial listing or a clean Git status alone cannot establish that a workspace is free.
 
-| Status        | When                                                                                         |
-| ------------- | -------------------------------------------------------------------------------------------- |
-| `todo`        | Worktree created; waiting for its wave or its dependencies. Also after a failed attempt, with the blocker in the comment. |
-| `in-progress` | Set immediately before its `worker-start`, and on every retry.                                |
-| `in-review`   | Its pull request is open and awaits human review.                                             |
+- Reuse `--worktree current` or `--worktree id:<full_id>` when the intended feature branch is already there, the base matches and the worker can commit and push only this batch's work. Omit creation flags. If a live worker in this Run already owns the task, message it by Dispatch ID. Never put two writers in one worktree or on one branch, even for disjoint files. They share an index or a push target.
+- For a separate branch, concurrent writes or unrelated local work, let `worker-start` create `--worktree new-child --name <slug> --base-branch <approved_ref>`. Use `--worktree new-top-level` for independent work that belongs outside the current workspace. Follow the guide for `--repo`. Leave other people's branches, unsaved edits and sessions alone. If a required branch is occupied, defer that work until safe.
+- Record the starting SHA, remote ref and its tip, worktree ID, path, actual branch and Dispatch ID. Distinguish worktrees and sessions this Run created from ones it borrowed. For a new checkout, give the worker the expected base SHA and branch purpose up front and confirm the actual names from the receipt. Never guess a generated branch name.
 
-If the repository's board uses custom status ids, map onto those. A worktree leaves the board when **Clean up** removes it. In combined delivery that happens to each issue worktree once it merges into the integration branch, so the integration worktree carries the batch: `in-progress` while issues run, with its comment counting merged issues, then `in-review` once the batch PR is open.
+**Combined PR.** Reuse the batch feature worktree for successive issues. If it doesn't exist, start the first worker in a new one from the approved base. Give parallel writers separate branches from the last accepted batch commit. Merge their reviewed tips only while the batch worktree is idle. If the user requires exactly one pushed branch, serialize writers there. Group integration pushes when each push triggers the same expensive checks.
 
-Attach every pull request to the worktree that holds it with `ORCA reference add <PR URL> --worktree id:<worktree_id> --json`: the issue's own PR in per-issue delivery, the batch PR on the integration worktree in combined delivery. Add `--unread` to the `worktree set` when a worktree needs a person: a blocker only the user can clear, or a PR ready for review.
+**Per-issue PRs.** Reuse the issue's own branch or start it from the default branch. For one dependency, start from its reviewed tip and target its branch with a stacked PR. For multiple dependencies, have the worker merge the specified reviewed tips before implementation and target the default branch. List the dependencies in the PR.
 
-## Start a worker
+## Start and track workers
 
-When an issue is ready (every dependency committed, and a worker slot free; `ORCA orchestration task-list --ready --brief --json` lists the candidates):
+Use the guide's `parallel-start` reference for concurrent launches. A local start in an existing worktree looks like this.
 
-1. Bring the issue's branch up to date. Its branch has no commits yet, so this is a fast-forward:
-   - Combined delivery: `git -C <path> merge --ff-only <integration branch>`.
-   - Per-issue delivery with one dependency: `git -C <path> merge --ff-only <dependency branch>`. With several dependencies, merge each dependency branch in, and target the default branch with the PR body naming the dependency PRs.
-2. Set the worktree to `in-progress`.
-3. `ORCA orchestration worker-start --task <task_id> --worktree id:<worktree_id> --agent <agent> [--model <id> [--effort <level>]] --json`. The worktree already exists, so setup is not rerun.
+```text
+ORCA orchestration worker-start --environment local --run <run_id> --task <task_id> --worktree id:<full_id> --agent <agent> --json
+```
 
-Start every ready issue of a wave before the first wait. A worker opens as a chat or a terminal per the user's Chat UI setting; drive both the same way, through the orchestration verbs and the Dispatch ID.
+Confirm the spec still matches the placement, starting commit and push target before launch. Substitute the chosen worktree and any requested model options. Let orchestration launch the worker in the background. Avoid separate agent or terminal tabs, focus changes and `--keep-open` unless the user wants to keep the session. Orca controls how workers appear. Use `worker-read` for diagnosis and `send --to dispatch:<id>` for follow-ups, even after auto-close.
+
+Read every receipt and follow its `next`. Start all eligible work, then end your turn when waiting. Orca wakes you. Run `check` only as directed by the wake.
+
+Keep the board current for worktrees dedicated to this batch. Use `ORCA reference add <url> --worktree id:<full_id> --json` for issues and PRs. Use `ORCA worktree set --worktree id:<full_id> --workspace-status <status> --comment "<progress>" --json` for `todo` while blocked, `in-progress` during work and `in-review` when the PR opens. Map custom status IDs and add `--unread` when the user needs to act. On a shared batch branch summarize the whole batch. Preserve unrelated metadata.
 
 ## Worker spec
 
-The Task spec is the worker's entire world: it starts fresh in its worktree, knowing nothing of this conversation, the batch, or the other workers. Write it so a capable engineer could finish the issue without asking a single question. Orca prepends the lifecycle preamble (Task and Dispatch IDs, `ask`, `check`, `worker_done` commands); the spec carries everything else. Use this shape and fill every section:
+Orca supplies the lifecycle preamble. Fill in this spec so the worker can act without access to your conversation. Describe new worktrees by placement and base until Orca assigns the branch.
 
 ```markdown
 # Issue #<number>: <title>
 
-You are implementing one GitHub issue, alone, in the Orca worktree below.
-
 ## Workspace
-- Worktree: `<path>`, branch `<branch>`, based on `<base>`. Work only inside this path.
-- Repository: `<owner>/<repo>`. <stack, conventions, and the build/test/lint commands from the repo's agent instructions and scripts>
-- Builds on: <completed issues this one depends on and what they changed, or "nothing in this batch">
-- Running alongside: <parallel issues and the areas they own; stay inside your own>
+- Repository and assignment: <repo, worktree, feature branch or new branch purpose, starting SHA, push remote and expected remote state>
+- Repository instructions: <conventions and required commands>
+- Dependencies: <accepted changes and any tips to merge first>
+- Concurrent work: <other workers and the areas they own>
 
 ## Issue
-<the issue body, verbatim>
-
-<comments that refine or change the scope, verbatim, with author>
-
-## Target
-<files, modules, and components in scope, as located during planning>
+<verbatim issue and relevant comments with authors>
 
 ## Change
-<the concrete result to produce, in your words, resolving any ambiguity the issue leaves>
-
-## Constraints
-<invariants, compatibility rules, the issue's non-goals, and areas to leave untouched>
+<expected result, target files, constraints and areas to leave untouched>
 
 ## Acceptance
-- [ ] <each acceptance criterion as a checkable item>
-- [ ] <the validation commands to run, and that they pass>
-- [ ] <for UI work: verified in this worktree's Orca browser tab, with the dev server's URL from `<orca executable> ports --json`>
+- [ ] <each observable acceptance criterion>
+- [ ] <only checks assigned to this worker, commands and expected results, or none>
+
+## Deferred checks
+<checks the coordinator or CI will cover, on which branch and when. Do not duplicate them.>
 
 ## Git and reporting
-- Stay on `<branch>` and leave the change uncommitted. The coordinator reviews, commits, pushes, and opens the pull request.
-- Stop any dev server or watcher you started before you finish.
-- For a decision the issue does not settle, use the preamble's `ask` command and wait for the answer.
-- Finish with the preamble's `worker_done`, once: `--outcome succeeded` or `--outcome failed`, `--files-modified` with every changed file, and a three-sentence body: what changed, the validation results, and what the coordinator still needs to know. That message is your whole report.
+- Confirm your assigned feature branch, starting commit and clean working tree before editing. Stay on this branch. Verify the push remote and branch against the assignment. If the checkout differs, the remote has unexpected history or a push would include unrelated commits, stop and ask.
+- Stage only your changes and review the staged diff for scope and secrets. Commit each independently reviewable change as it is ready, referencing #<number>. Keep related code and tests together. A small issue can be one commit.
+- Push each completed change to your assigned feature branch and verify the remote tip. When every push triggers expensive CI, group closely related commits into a push at a working milestone. Never push to the default branch, force-push, rewrite published commits or open a PR. If a push fails, preserve the local commits and report the error.
+- For an unresolved decision use the preamble's `ask` and end your turn. Save your work and stop your servers and watchers before reporting. If closing could lose work, use `ask` and wait for the coordinator to protect the session before `worker_done`.
+- Send `worker_done` once per Dispatch as directed by the preamble. Include `--files-modified`, starting and final SHAs, commits pushed, validation results, blockers and any unsaved, uncommitted or unpushed work.
 ```
 
-## Supervise
+## Supervise and integrate
 
-Run the orchestration guide's wait loop until every Task has settled. Keep your context to the inbox: read worker output with `worker-read` only to diagnose a stuck or failed worker. For each delivery:
+On each wake, match mail to the Run, Task and Dispatch. Answer questions with `reply`, asking the user only for decisions that are theirs. For an escalation, check the worker's state and follow the guide's recovery steps.
 
-- **Question:** answer from the issues and the repository. Ask the user only when the decision is theirs, and pass their answer back with `reply`.
-- **Succeeded:** validate the `worker_done` against the expected Dispatch. Review `git -C <path> diff` against the issue's acceptance list. When something is missing, create a follow-up Task naming the gap and start it on the same worker terminal (`worker-show` for its handle, then `worker-start --task <followup_task_id> --terminal <handle> --worktree id:<worktree_id>`). Once the change is complete, commit in the worktree with a message referencing the issue, release the worker, then:
-  - Combined delivery: `git -C <integration path> merge --no-ff <issue branch>`. Resolve a mechanical conflict yourself; for a substantive one, start a worker on the integration worktree with a spec describing both sides, and release it once the merge is done. Then remove the issue worktree (**Clean up**).
-  - Per-issue delivery: push the branch, open its pull request against its base (the default branch, or the dependency branch for a stacked issue) with `Closes #<number>` in the body, and attach the PR to the worktree. Set the worktree to `in-review` and close its sessions (**Clean up**); the worktree stays while its PR is open.
+1. Review the worker's report, `git log --oneline <start>..<tip>` and `git diff <start> <tip>` against the issue. Verify the assigned remote branch points to the reported tip and inspect remaining local changes. A successful Task can still report failed checks. Hold dependent work until review and the checks due before that wave pass.
+2. Send gaps back to the worker while its branch is still reserved. Review the entire updated range. If the workspace has since been repurposed, place a fix Task on the correct branch. Never reopen a stale Dispatch into someone else's work.
+3. For a combined PR, merge accepted parallel tips with `git merge --no-ff <reviewed_sha>` and push the integration branch. Changes made directly there already have commits. Resolve mechanical conflicts yourself. For substantive conflicts, abort only your own merge in an otherwise untouched worktree and assign a worker to merge the two reviewed tips and resolve the conflict. If a worker left partial commits on the batch branch, isolate that branch until repaired or continue from the last accepted SHA on a clean branch. Never include a failed issue just because it was pushed.
+4. For separate PRs, run the checks due on that tip and open or update the issue's PR against its planned base with `Closes #<number>`. Attach it to the worktree.
+5. Release finished sessions promptly. On each wake create Tasks for newly unblocked issues, check `task-list --environment local --run <run_id> --ready --brief` and start newly eligible work. Continue independent issues around blockers.
 
-  Then start every issue this unblocked.
-- **Escalation:** the worker is still running. Send the missing context with `send --to dispatch:<dispatch_id>`, asking the user first when the blocker is theirs. When it cannot be unblocked, tell the worker to finish with `--outcome failed`.
-- **Failed:** if missing context caused it, set the worktree to `in-progress`, add the context to the spec, and retry with `worker-start --task <task_id> --retry-of <dispatch_id> --worktree id:<worktree_id> --agent <agent>`; the retry releases the failed worker's terminal. Otherwise release the worker, set the worktree to `todo` with the blocker as its comment and `--unread`, close its sessions (**Clean up**), and hold back every issue that depends on it. When Orca circuit-breaks a Task after three failed starts, report it to the user rather than routing around it. Independent issues continue.
+For a failed start or attempt, follow the receipt and recovery guide. Resolve the cause before retrying the same Task with `--retry-of <dispatch_id>`. Inspect existing commits and local work first. Preserve uncertain sessions and report circuit breakers. Mark dependents blocked if the issue cannot proceed.
 
 ## Clean up
 
-Clean up each worktree as soon as its part of the batch ends. Scope cleanup to this batch's worktrees and Run, and leave sessions the user opened or asked you to keep.
+Clean up as work finishes, including failed attempts. An open PR can need its worktree long after the worker session is done.
 
-**Release first.** Every worker in the worktree is released, or retained because the user asked. Release the worker yourself with `worker-release --dispatch <dispatch_id> --json` rather than waiting for Orca's automatic release; its output stays readable through `worker-read`. Release is the only way to close a worker's session: follow a `release_pending` or `release_unknown` receipt's exact recovery action, never `terminal close`.
+1. Protect work before auto-close. If a worker reports unsaved state or a draft at risk, use `worker-keep-open --dispatch <id>` before it finishes and have it save its own work. Preserve any user takeover, explicit keep request or uncertain ownership. Never discard a draft to close a session.
+2. Before release, check the worker report, Git state, unsaved input and running processes. Preserve uncommitted files and unpushed commits in place. If closing might lose work, retain the session and report why.
+3. Check all pages of `worker-list --environment local --run <run_id> --include-remote --json` and follow each `next`. Orca normally closes finished workers and their startup resources. For a settled batch worker kept open by default (`keepOpenByDefault`), or to free its workspace sooner, use `worker-release --dispatch <id> --json` once safe. Check the result. Follow the guide for pending or uncertain release. Never close a worker through terminal commands.
+4. Check `ORCA agent list --worktree id:<full_id> --json` and `ORCA terminal list --worktree id:<full_id> --json` for leftovers. Close only an identified, finished batch helper with `ORCA terminal close --terminal <handle>` after confirming it holds no unsaved input or running work. Never close a whole tab or all sessions. Leave the coordinator and pre-existing sessions alone.
+5. Remove only worktrees created by this Run, once their changes are integrated and pushed, their PR is merged or closed, or they are unused. Keep the batch worktree through delivery and any worktree still needed for a fix, a later issue or an open PR.
 
-**Close sessions** in a worktree that stays: a per-issue worktree whose PR is open, a failed issue parked as `todo`, and the integration worktree once the batch PR is open. List what remains with `ORCA terminal list --worktree id:<worktree_id> --json` (the setup run, default shells, dev servers) and close each session the batch started with `terminal close --terminal <handle> --json`, or all at once with `terminal close --worktree id:<worktree_id> --all --json` when nothing there belongs to the user. Close a configured default tab only after confirming it is an idle shell.
-
-**Remove the worktree** once nothing in the batch needs it:
-
-| Worktree                                      | Remove when                                            |
-| --------------------------------------------- | ------------------------------------------------------ |
-| Issue worktree, combined delivery             | Its branch is merged into the integration branch.      |
-| Issue worktree, per-issue delivery            | Its pull request is merged or closed.                  |
-| Integration worktree                          | The batch pull request is merged or closed.            |
-| Issue held back behind a failed dependency    | The batch settles: it never started and holds no work. |
-
-Check `git -C <path> status --porcelain` is empty, then `ORCA worktree rm --worktree id:<worktree_id> --json`, adding `--delete-branch` when the work is merged into the default branch (Orca keeps any branch it cannot prove merged). Removal stops the worktree's remaining sessions. A worktree with uncommitted changes stays in place and goes in the final report; removal is never forced.
-
-**Sweep merged PRs** at the end of the batch and whenever the user comes back to it (for status, review fixes, or cleanup): `gh pr view <PR URL> --json state` for every worktree still in place, and remove each one whose PR merged or closed.
-
-Your own coordinator session stays open until the final report.
+Before removal, require empty `git status --porcelain --untracked-files=all` output. Verify that all commits are on a pushed branch and removal would lose no sessions, unsaved buffers or valuable ignored files. If unsure, keep the worktree and report why. Use `ORCA worktree rm --worktree id:<full_id> --json` without force. Add `--delete-branch` only for a batch-created branch verified merged into the default branch.
 
 ## Deliver
 
-For combined delivery, push the integration branch once every issue that can land has landed, open one pull request covering the batch with a `Closes #<number>` line per merged issue, attach it, set the integration worktree to `in-review`, and close its sessions. For per-issue delivery, every pull request is already open. Then remove the held-back worktrees and sweep merged PRs (**Clean up**).
+For combined delivery, verify the final integration tip is pushed, run remaining shared checks there and open or update one PR with `Closes #<number>` for each accepted issue. Attach it to the batch worktree. In either mode, follow through on deferred checks, including any that need an open PR. Send failures back for fixes or report the blocker.
 
-The batch has settled when every Task has an outcome, `worker-list --run <run_id> --terminal-state reclaimable --json` returns none, `terminal list` shows no batch-started session left in any batch worktree, and every batch worktree is either removed or still holds an open PR, a parked blocker, or uncommitted changes. Finish with a concise list per issue: status, agent, pull request link, and any unresolved blocker, plus each worktree still in place and what it is waiting on, any worker you retained, and any session you left open and why. Tell the user to ask you to clean up the batch once its PRs merge.
+At the end and on return to the batch, check `gh pr view <url> --json state` and repeat the cleanup checks for finished work. Account for every issue, including those blocked before dispatch. Verify no finished batch session remains open without a reason.
+
+Report issue outcomes, agents, validation, PR links and blockers concisely. Identify any retained work and what still needs it.
