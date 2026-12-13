@@ -41,7 +41,11 @@ Read the draft once per reflex. Repair the sentence, not the word: swapping "del
 
 5. **Reflexive rhythm.** Triplets by default, in adjectives ("fast, reliable, and secure") and in nouns alike ("forms, census tables, and medical records"), sentences all 15 to 25 words, paragraphs of equal size, "from X to Y" ranges that name no real range. Target: list as many items as the facts supply; let sentence and paragraph length follow the thought. Short sentences land a point; long ones carry reasoning.
    - Before: "It is fast, flexible, and secure."
-   - After: "It returns most queries in under 50 ms."
+   - After: "The search engine returns most queries in under 50 ms."
+
+   Avoid using vague pronouns to manufacture punchy, symmetrical sentences. Name the thing you're talking about. If the source doesn't say which is which, flag the ambiguity.
+   - Before: "We compared the bus and the train. One was cheaper. The other was faster."
+   - After (with fares and travel times confirmed): "The bus was cheaper, but the train was faster."
 
 6. **Abstraction.** Truisms, generic nouns, hypotheticals where a real case exists, wisdom that fits any topic. Target: the particular case, number, name, or observation that only this piece could contain. Take particulars from the source or the author; when none exist, say less.
    - Before: "Clear communication is key to any team's success."
